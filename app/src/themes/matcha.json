@@ -1,0 +1,20 @@
+{
+  "name": "Matcha",
+  "tokens": {
+    "--bg": "#0f1512",
+    "--bg-accent": "#0f1b17",
+    "--text": "#e7ffe9",
+    "--muted": "#94a3a8",
+    "--primary": "#7ee787",
+    "--primary-contrast": "#0c0f0d",
+    "--danger": "#ff7b7b",
+    "--success": "#62ffa5",
+    "--ring": "#7ee787",
+    "--card": "#111a16",
+    "--card-border": "#1e2a24"
+  },
+  "background": {
+    "image": "./bg/matcha-gradient.svg",
+    "opacity": 0.8
+  }
+}

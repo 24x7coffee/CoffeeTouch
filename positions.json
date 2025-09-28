@@ -1,0 +1,8 @@
+{
+  "btn-audio1":  { "left": 60, "top": 80,  "width": 260, "height": 140, "color": "green", "mode": "active", "label": "Audio 1" },
+  "btn-mic":     { "left": 60, "top": 260, "width": 260, "height": 140, "color": "green", "mode": "armed",  "label": "Mic" },
+  "btn-mute":    { "left": 360,"top": 260, "width": 260, "height": 140, "color": "green", "mode": "idle",   "label": "Mute" },
+  "btn-launch":  { "left": 360,"top": 80,  "width": 260, "height": 140, "color": "green", "mode": "idle",   "label": "Launch" },
+  "btn-pc1":     { "left": 1520,"top":120, "width": 300, "height": 150, "color": "amber","mode": "active", "label": "PC1" },
+  "btn-laptop":  { "left": 1520,"top":300, "width": 300, "height": 150, "color": "amber","mode": "idle",   "label": "Laptop" }
+}

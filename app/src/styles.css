@@ -1,0 +1,154 @@
+/* ===== Coffee Touch — Styles (clarity + Windows readability) ===== */
+
+/* Fallback tokens (themes will override via CSS variables) */
+:root{
+  --bg:#0b0c0f;
+  --bg-accent:#13151a;
+  --text:#ffffff;
+  --muted:#b9bfc7;
+  --primary:#ffd15c;
+  --primary-contrast:#111216;
+  --danger:#ff6b6b;
+  --success:#5cff8d;
+  --ring:#ffd15c;
+  --card:#101217;
+  --card-border:#2b2f39;
+}
+
+/* Ensure native controls inherit theme text on Windows */
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+*{ box-sizing:border-box; }
+html,body,#root,.app{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* App layers */
+.app{ position:relative; }
+.bg{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover; pointer-events:none;
+  user-select:none; -webkit-user-drag:none;
+}
+
+/* Center the 1920x1080 canvas and show clear edges */
+.stageWrap{
+  position:absolute; inset:0; overflow:hidden;
+  background: radial-gradient(1200px 800px at 50% 50%, rgba(255,255,255,0.02), rgba(0,0,0,0) 60%) , var(--bg);
+}
+
+/* Canvas container: visible edges + depth */
+.stage{
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+  /* Edge definition: inner stroke + outer shadow ring */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 0 0 1px rgba(0,0,0,.6),
+    0 22px 60px rgba(0,0,0,.6);
+
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--bg) 90%, black 10%),
+      color-mix(in oklab, var(--bg) 82%, black 18%)
+    );
+}
+
+/* Subtle guide grid so scale/position are readable */
+.stage::after{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,.02) 0 1px, transparent 1px 8px);
+  opacity:.25;
+}
+
+/* Top bar */
+.topbar{
+  height:64px;
+  display:flex; align-items:center; gap:12px;
+  padding:0 16px;
+  background: color-mix(in oklab, var(--card) 90%, black 10%);
+  border-bottom:1px solid var(--card-border);
+}
+.branding{ font-weight:700; letter-spacing:.3px; }
+.spacer{ flex:1; }
+
+.status{
+  font-size:12px;
+  color: var(--muted);
+  margin-right: 10px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--card) 85%, black 15%);
+}
+
+select{
+  background:var(--card);
+  color:inherit; /* inherit themed text */
+  border:1px solid var(--card-border);
+  border-radius:8px;
+  padding:6px 8px;
+}
+
+/* Grid & tiles */
+.grid{ padding:24px; }
+
+.tile{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px; font-weight:700;
+  cursor:pointer;
+  transition:
+    transform .06s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    outline-color .2s ease,
+    background .2s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+  min-height:72px;
+
+  /* Ensure readable labels on Windows */
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tile:hover{
+  transform:translateY(-1px);
+  background: color-mix(in oklab, var(--card), white 2%);
+}
+.tile:active{ transform:translateY(1px); }
+.tile:focus-visible{ outline:3px solid var(--ring); outline-offset:0; }
+.tile.active{ outline:3px solid var(--ring); }
+.label{
+  padding:8px 12px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35); /* slight pop on dark backgrounds */
+}
+
+/* Debug panel (Ctrl+D) */
+.debug{
+  position:absolute; bottom:12px; left:12px;
+  background:#000000cc;
+  padding:12px 16px;
+  border-radius:12px;
+  max-width:40vw; max-height:40vh;
+  overflow:auto;
+  font:12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+  color:#e6e6e6;
+  border:1px solid #00000066;
+}

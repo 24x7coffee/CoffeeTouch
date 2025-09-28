@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="515" viewBox="0 0 1920 515">
+  <defs>
+    <!-- subtle plate gradient (flat for now) -->
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"  stop-color="#111"/>
+      <stop offset="1"  stop-color="#0b0b0b"/>
+    </linearGradient>
+
+    <!-- bolt head -->
+    <g id="bolt">
+      <circle cx="0" cy="0" r="6.5" fill="#1a1a1a" stroke="#2b2b2b" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3.5" fill="#0f0f0f"/>
+      <rect x="-3.8" y="-0.8" width="7.6" height="1.6" rx="0.8" fill="#2b2b2b" opacity="0.9"/>
+    </g>
+
+    <!-- top/bottom rail gradient -->
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121212"/>
+      <stop offset="1" stop-color="#0d0d0d"/>
+    </linearGradient>
+
+    <!-- thin neon edge -->
+    <linearGradient id="edgeGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ff6a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#00ff6a" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1920" height="515" fill="url(#plate)"/>
+
+  <!-- top rail -->
+  <rect x="0" y="0" width="1920" height="48" fill="url(#rail)"/>
+  <rect x="0" y="48" width="1920" height="2" fill="url(#edgeGlow)"/>
+
+  <!-- bottom rail -->
+  <rect x="0" y="467" width="1920" height="48" fill="url(#rail)"/>
+  <rect x="0" y="465" width="1920" height="2" fill="url(#edgeGlow)"/>
+
+  <!-- corner brackets (simple chamfered plates) -->
+  <path d="M0,0 h120 v48 h-48 v72 h-72z" fill="#101010" stroke="#1a1a1a" stroke-width="1"/>
+  <path d="M1920,0 h-120 v48 h48 v72 h72z" fill="#101010" stroke="#1a1a1a" stroke-width="1"/>
+  <path d="M0,515 h120 v-48 h-48 v-72 h-72z" fill="#101010" stroke="#1a1a1a" stroke-width="1"/>
+  <path d="M1920,515 h-120 v-48 h48 v-72 h72z" fill="#101010" stroke="#1a1a1a" stroke-width="1"/>
+
+  <!-- bolts along the rails (every ~160px) -->
+  <g opacity="0.9">
+    <!-- top row -->
+    <g transform="translate(80,24)"><use href="#bolt"/></g>
+    <g transform="translate(240,24)"><use href="#bolt"/></g>
+    <g transform="translate(400,24)"><use href="#bolt"/></g>
+    <g transform="translate(560,24)"><use href="#bolt"/></g>
+    <g transform="translate(720,24)"><use href="#bolt"/></g>
+    <g transform="translate(880,24)"><use href="#bolt"/></g>
+    <g transform="translate(1040,24)"><use href="#bolt"/></g>
+    <g transform="translate(1200,24)"><use href="#bolt"/></g>
+    <g transform="translate(1360,24)"><use href="#bolt"/></g>
+    <g transform="translate(1520,24)"><use href="#bolt"/></g>
+    <g transform="translate(1680,24)"><use href="#bolt"/></g>
+    <g transform="translate(1840,24)"><use href="#bolt"/></g>
+
+    <!-- bottom row -->
+    <g transform="translate(80,491)"><use href="#bolt"/></g>
+    <g transform="translate(240,491)"><use href="#bolt"/></g>
+    <g transform="translate(400,491)"><use href="#bolt"/></g>
+    <g transform="translate(560,491)"><use href="#bolt"/></g>
+    <g transform="translate(720,491)"><use href="#bolt"/></g>
+    <g transform="translate(880,491)"><use href="#bolt"/></g>
+    <g transform="translate(1040,491)"><use href="#bolt"/></g>
+    <g transform="translate(1200,491)"><use href="#bolt"/></g>
+    <g transform="translate(1360,491)"><use href="#bolt"/></g>
+    <g transform="translate(1520,491)"><use href="#bolt"/></g>
+    <g transform="translate(1680,491)"><use href="#bolt"/></g>
+    <g transform="translate(1840,491)"><use href="#bolt"/></g>
+  </g>
+
+  <!-- size label -->
+  <text x="1912" y="507" fill="#00ff6a" font-size="12" font-family="Consolas,Monaco,monospace" text-anchor="end" opacity="0.6">1920×515 frame base</text>
+</svg>

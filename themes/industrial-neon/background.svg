@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="515" viewBox="0 0 1920 515" xmlns="http://www.w3.org/2000/svg">
+  <title>Industrial Neon — Starter Background</title>
+  <defs>
+    <linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#2b3137"/>
+      <stop offset="50%" stop-color="#343b42"/>
+      <stop offset="100%" stop-color="#262c31"/>
+    </linearGradient>
+    <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#181c20"/>
+      <stop offset="50%" stop-color="#20252a"/>
+      <stop offset="100%" stop-color="#13171b"/>
+    </linearGradient>
+    <pattern id="brush" width="8" height="2" patternUnits="userSpaceOnUse">
+      <rect width="8" height="2" fill="rgba(255,255,255,0.02)"/>
+      <rect width="4" height="2" fill="rgba(0,0,0,0.05)"/>
+    </pattern>
+    <g id="screw">
+      <circle r="6.5" fill="#3f484f"/>
+      <circle r="6.5" fill="none" stroke="#0b0e11" stroke-width="1"/>
+      <rect x="-4.5" y="-1" width="9" height="2" fill="#262c31"/>
+      <rect x="-1" y="-4.5" width="2" height="9" fill="#262c31"/>
+    </g>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
+      <stop offset="65%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.45)"/>
+    </radialGradient>
+    <style>
+      .neon1 { stroke:#00ff6a; stroke-width:2.4; fill:none; opacity:.95 }
+      .neon2 { stroke:#00ff6a; stroke-width:7;   fill:none; opacity:.20 }
+      .tick  { stroke:#00ff6a; stroke-width:1.4; opacity:.8 }
+    </style>
+  </defs>
+
+  <!-- base plate -->
+  <rect x="0" y="0" width="1920" height="515" fill="url(#steelGrad)"/>
+  <rect x="0" y="0" width="1920" height="515" fill="url(#brush)"/>
+
+  <!-- rails -->
+  <rect x="0" y="0"   width="1920" height="46" fill="url(#railGrad)"/>
+  <rect x="0" y="469" width="1920" height="46" fill="url(#railGrad)"/>
+  <rect x="0" y="46"  width="1920" height="3"  fill="#0b1014" opacity=".7"/>
+  <rect x="0" y="466" width="1920" height="3"  fill="#0b1014" opacity=".7"/>
+
+  <!-- inner panel lip -->
+  <rect x="16" y="64" width="1888" height="387" rx="8" fill="#2a3136" opacity=".95"/>
+  <rect x="16" y="64" width="1888" height="387" rx="8" fill="rgba(255,255,255,.03)"/>
+
+  <!-- screws on rails -->
+  <g opacity=".95" transform="translate(0,0)">
+    <g transform="translate(28,23)"><use href="#screw"/></g>
+    <g transform="translate(188,23)"><use href="#screw"/></g>
+    <g transform="translate(348,23)"><use href="#screw"/></g>
+    <g transform="translate(508,23)"><use href="#screw"/></g>
+    <g transform="translate(668,23)"><use href="#screw"/></g>
+    <g transform="translate(828,23)"><use href="#screw"/></g>
+    <g transform="translate(988,23)"><use href="#screw"/></g>
+    <g transform="translate(1148,23)"><use href="#screw"/></g>
+    <g transform="translate(1308,23)"><use href="#screw"/></g>
+    <g transform="translate(1468,23)"><use href="#screw"/></g>
+    <g transform="translate(1628,23)"><use href="#screw"/></g>
+    <g transform="translate(1788,23)"><use href="#screw"/></g>
+
+    <g transform="translate(28,492)"><use href="#screw"/></g>
+    <g transform="translate(188,492)"><use href="#screw"/></g>
+    <g transform="translate(348,492)"><use href="#screw"/></g>
+    <g transform="translate(508,492)"><use href="#screw"/></g>
+    <g transform="translate(668,492)"><use href="#screw"/></g>
+    <g transform="translate(828,492)"><use href="#screw"/></g>
+    <g transform="translate(988,492)"><use href="#screw"/></g>
+    <g transform="translate(1148,492)"><use href="#screw"/></g>
+    <g transform="translate(1308,492)"><use href="#screw"/></g>
+    <g transform="translate(1468,492)"><use href="#screw"/></g>
+    <g transform="translate(1628,492)"><use href="#screw"/></g>
+    <g transform="translate(1788,492)"><use href="#screw"/></g>
+  </g>
+
+  <!-- neon filigree (double stroke = glow without heavy filters) -->
+  <path class="neon2" d="M40,82 C220,82 280,112 430,112 S700,82 860,100 S1080,150 1220,132 S1500,82 1880,82"/>
+  <path class="neon1" d="M40,82 C220,82 280,112 430,112 S700,82 860,100 S1080,150 1220,132 S1500,82 1880,82"/>
+  <path class="neon2" d="M40,433 C220,433 280,403 430,403 S700,433 860,415 S1080,365 1220,384 S1500,433 1880,433"/>
+  <path class="neon1" d="M40,433 C220,433 280,403 430,403 S700,433 860,415 S1080,365 1220,384 S1500,433 1880,433"/>
+
+  <!-- accent ticks -->
+  <g class="tick">
+    <path d="M180,66 v24"/><path d="M240,66 v24"/><path d="M300,66 v24"/>
+    <path d="M1620,425 v24"/><path d="M1680,425 v24"/><path d="M1740,425 v24"/>
+  </g>
+
+  <!-- light vignette -->
+  <rect x="0" y="0" width="1920" height="515" fill="url(#vignette)" pointer-events="none"/>
+
+  <!-- optional layout guide (hide by default) -->
+  <g id="safeArea" display="none">
+    <rect x="40" y="40" width="1840" height="435"
+          fill="none" stroke="#00ff6a" stroke-opacity=".35" stroke-dasharray="8 8" stroke-width="2"/>
+  </g>
+</svg>

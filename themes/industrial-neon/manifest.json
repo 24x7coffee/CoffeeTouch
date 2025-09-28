@@ -1,0 +1,20 @@
+{
+  "name": "Industrial Neon",
+  "version": "1.0.0",
+  "author": "Coffee Panel",
+  "license": "CC BY 4.0",
+  "design": { "width": 1920, "height": 515 },
+  "background": "background.svg",
+  "palette": {
+    "--accent-green": "#00ff6a",
+    "--accent-amber": "#ffad2f"
+  },
+  "icons": {
+    "btn-mute":   "icons/mute.svg",
+    "btn-pc1":    "icons/pc1.svg",
+    "btn-laptop": "icons/laptop.svg",
+    "btn-mic":    "icons/mic.svg",
+    "btn-launch": "icons/launch.svg"
+  },
+  "notes": "Starter theme; swap background.svg and icons/*.svg anytime."
+}

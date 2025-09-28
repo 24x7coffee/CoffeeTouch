@@ -1,0 +1,57 @@
+{
+  "name": "Daily Driver",
+  "grid": { "cols": 4, "rows": 3, "gutter": 16 },
+  "buttons": [
+    {
+      "id": "mute",
+      "label": "Mute",
+      "icon": "mute",
+      "mode": "toggle",
+      "hotkey": "Ctrl+D",
+      "action": { "type": "system.muteToggle" },
+      "stateProbe": { "type": "system.muteState" }
+    },
+    {
+      "id": "kvmCycle",
+      "label": "KVM",
+      "icon": "kvm",
+      "mode": "cycle",
+      "hotkey": "Ctrl+K",
+      "cycle": {
+        "items": [
+          { "label": "Port 1", "action": { "type": "kvm.send", "sequence": "scroll,scroll,1,enter" } },
+          { "label": "Port 2", "action": { "type": "kvm.send", "sequence": "scroll,scroll,2,enter" } },
+          { "label": "Port 3", "action": { "type": "kvm.send", "sequence": "scroll,scroll,3,enter" } },
+          { "label": "Port 4", "action": { "type": "kvm.send", "sequence": "scroll,scroll,4,enter" } }
+        ],
+        "remember": true
+      }
+    },
+    {
+      "id": "streamStart",
+      "label": "Mic+Cam",
+      "icon": "broadcast",
+      "mode": "macro",
+      "hotkey": "Ctrl+Shift+S",
+      "macro": [
+        { "type": "system.keystroke", "keys": "CTRL+SHIFT+M" },
+        { "type": "delay", "ms": 120 },
+        { "type": "system.keystroke", "keys": "CTRL+SHIFT+O" }
+      ]
+    },
+    {
+      "id": "theme",
+      "label": "Theme",
+      "icon": "palette",
+      "mode": "cycle",
+      "hotkey": "Ctrl+L",
+      "cycle": {
+        "items": [
+          { "label": "Dark", "action": { "type": "ui.setTheme", "name": "DarkRoast" } },
+          { "label": "Latte", "action": { "type": "ui.setTheme", "name": "Latte" } },
+          { "label": "Matcha", "action": { "type": "ui.setTheme", "name": "Matcha" } }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="515" viewBox="0 0 1920 515">
+  <rect x="0" y="0" width="1920" height="515" fill="#0b0b0b"/>
+  <rect x="8" y="8" width="1904" height="499" fill="none" stroke="#00ff6a" stroke-width="2" opacity="0.9"/>
+  <rect x="16" y="16" width="1888" height="483" fill="none" stroke="#00ff6a" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.55"/>
+  <!-- 12-column vertical guides -->
+  <line x1="172.67" y1="16" x2="172.67" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="345.33" y1="16" x2="345.33" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="518.00" y1="16" x2="518.00" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="690.67" y1="16" x2="690.67" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="863.33" y1="16" x2="863.33" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1036.00" y1="16" x2="1036.00" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1208.67" y1="16" x2="1208.67" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1381.33" y1="16" x2="1381.33" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1554.00" y1="16" x2="1554.00" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1726.67" y1="16" x2="1726.67" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="1899.33" y1="16" x2="1899.33" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <!-- Horizontal rails -->
+  <line x1="16" y1="16" x2="1904" y2="16" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <line x1="16" y1="499" x2="1904" y2="499" stroke="#00ff6a" stroke-dasharray="3 7" stroke-width="1" opacity="0.35"/>
+  <!-- Thirds -->
+  <line x1="16" y1="171.67" x2="1904" y2="171.67" stroke="#00ff6a" stroke-dasharray="6 6" stroke-width="1" opacity="0.25"/>
+  <line x1="16" y1="343.33" x2="1904" y2="343.33" stroke="#00ff6a" stroke-dasharray="6 6" stroke-width="1" opacity="0.25"/>
+  <!-- Center crosshair -->
+  <line x1="960" y1="16" x2="960" y2="499" stroke="#00ff6a" stroke-width="1" opacity="0.45"/>
+  <line x1="16" y1="257.5" x2="1904" y2="257.5" stroke="#00ff6a" stroke-width="1" opacity="0.45"/>
+  <!-- Size label -->
+  <text x="1912" y="507" fill="#00ff6a" font-size="12" font-family="Consolas,Monaco,monospace" text-anchor="end" opacity="0.6">1920×515</text>
+</svg>

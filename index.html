@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Coffee Touch Screen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background (profile loader will change this src at runtime) -->
+  <img class="bg" src="./profiles/strip-1920x515/background.svg" alt="panel">
+
+  <!-- Buttons layer (scaled by renderer) -->
+  <div id="buttons-layer"></div>
+
+  <!-- Optional drag bar shown in Config Mode -->
+  <div id="dragbar"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

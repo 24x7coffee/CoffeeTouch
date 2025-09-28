@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="515" viewBox="0 0 1920 515">
+  <defs>
+    <!-- checker pattern for 1px edge verification -->
+    <pattern id="chk" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#00ff6a"/>
+      <rect width="1" height="1" fill="#0b0b0b"/>
+      <rect x="1" y="1" width="1" height="1" fill="#0b0b0b"/>
+    </pattern>
+  </defs>
+
+  <!-- base -->
+  <rect x="0" y="0" width="1920" height="515" fill="#0b0b0b"/>
+
+  <!-- edge checkers: 1px bands along each side -->
+  <rect x="0" y="0" width="1920" height="1" fill="url(#chk)"/>
+  <rect x="0" y="514" width="1920" height="1" fill="url(#chk)"/>
+  <rect x="0" y="0" width="1" height="515" fill="url(#chk)"/>
+  <rect x="1919" y="0" width="1" height="515" fill="url(#chk)"/>
+
+  <!-- visual frame to help your eye -->
+  <rect x="8" y="8" width="1904" height="499" fill="none" stroke="#00ff6a" stroke-width="2" opacity="0.9"/>
+  <rect x="16" y="16" width="1888" height="483" fill="none" stroke="#00ff6a" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- size label -->
+  <text x="1912" y="507" fill="#00ff6a" font-size="12" font-family="Consolas,Monaco,monospace" text-anchor="end" opacity="0.6">1920×515 (bleed check)</text>
+</svg>

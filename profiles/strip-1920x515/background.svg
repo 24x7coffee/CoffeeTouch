@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="515" viewBox="0 0 1920 515" xmlns="http://www.w3.org/2000/svg">
+  <title>Industrial Console — Hi-Fi Neon (1920×515)</title>
+  <desc>Layered steel plates with beveled seams, countersunk screws, subtle grime, and neon filigree. Vector-only.</desc>
+
+  <!-- ====== DEFINITIONS ====== -->
+  <defs>
+    <!-- Base steel w/ gentle vertical tonal drift -->
+    <linearGradient id="steelBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#2b3137"/>
+      <stop offset="50%" stop-color="#333b42"/>
+      <stop offset="100%" stop-color="#252b30"/>
+    </linearGradient>
+
+    <!-- Fine brushed texture (subtle, non-flicker) -->
+    <pattern id="brush" width="8" height="2" patternUnits="userSpaceOnUse">
+      <rect width="8" height="2" fill="rgba(255,255,255,0.02)"/>
+      <rect width="4" height="2" fill="rgba(0,0,0,0.05)"/>
+    </pattern>
+
+    <!-- Rail steel (darker) -->
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#171c20"/>
+      <stop offset="50%" stop-color="#1e2429"/>
+      <stop offset="100%" stop-color="#13171b"/>
+    </linearGradient>
+
+    <!-- Bevel lighting: inner shadow + highlight line combo -->
+    <filter id="innerBevel" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blur"/>
+      <feOffset dy="1" result="off1"/>
+      <feComposite in="off1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow"/>
+      <feColorMatrix in="innerShadow" type="matrix" values="0 0 0 0 0
+                                                            0 0 0 0 0
+                                                            0 0 0 0 0
+                                                            0 0 0 .6 0" result="shade"/>
+      <feMerge>
+        <feMergeNode in="shade"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Micro grime (very light so it stays classy) -->
+    <filter id="grime" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="t"/>
+      <feColorMatrix type="matrix" in="t"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 .22 0" result="alpha"/>
+      <feBlend in="SourceGraphic" in2="alpha" mode="multiply"/>
+    </filter>
+
+    <!-- Vignette for depth -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
+      <stop offset="62%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.45)"/>
+    </radialGradient>
+
+    <!-- Screw head (countersunk, cross slot) -->
+    <g id="screw" transform="scale(1)">
+      <circle r="7" fill="#3f484f"/>
+      <circle r="7" fill="none" stroke="#0b0e11" stroke-width="1"/>
+      <ellipse rx="4.2" ry="2.2" cy="-2.2" fill="rgba(255,255,255,0.28)"/>
+      <ellipse rx="3.5" ry="1.8" cy="1.8"  fill="rgba(0,0,0,0.35)"/>
+      <rect x="-4.5" y="-1" width="9" height="2" fill="#262c31"/>
+      <rect x="-1" y="-4.5" width="2" height="9" fill="#262c31"/>
+    </g>
+
+    <!-- Neon styling via double stroke (no heavy blur) -->
+    <style>
+      .neon-base { stroke:#00ff6a; fill:none; }
+      .neon-core { stroke-width:2.4; opacity:.95; }
+      .neon-glow { stroke-width:7;   opacity:.22; }
+      .neon-node { fill:#00ff6a; opacity:.95; }
+      .tick      { stroke:#00ff6a; stroke-width:1.6; opacity:.85; }
+      .seam      { stroke:#0c1216; stroke-opacity:.65; }
+    </style>
+  </defs>
+
+  <!-- ====== BACK PANEL ====== -->
+  <g id="backplate">
+    <rect x="0" y="0" width="1920" height="515" fill="url(#steelBody)"/>
+    <rect x="0" y="0" width="1920" height="515" fill="url(#brush)"/>
+  </g>
+
+  <!-- ====== TOPOLOGY: RAILS + INSET PANEL ====== -->
+  <!-- Top rail stack -->
+  <g id="topRail">
+    <rect x="0" y="0" width="1920" height="48" fill="url(#rail)" filter="url(#innerBevel)"/>
+    <rect x="0" y="46" width="1920" height="3" fill="#0a0e12" opacity=".75"/>
+  </g>
+
+  <!-- Bottom rail stack -->
+  <g id="botRail">
+    <rect x="0" y="467" width="1920" height="48" fill="url(#rail)" filter="url(#innerBevel)"/>
+    <rect x="0" y="467" width="1920" height="3" fill="#0a0e12" opacity=".75"/>
+  </g>
+
+  <!-- Inset main panel (slight lip) -->
+  <g id="insetPanel" filter="url(#innerBevel)">
+    <rect x="16" y="64" width="1888" height="387" rx="8" ry="8" fill="#2a3136"/>
+    <rect x="16" y="64" width="1888" height="387" rx="8" ry="8" fill="url(#brush)" opacity=".7"/>
+    <!-- perimeter seam lines -->
+    <rect x="16" y="64" width="1888" height="387" rx="8" ry="8"
+          fill="none" stroke="#0e1317" stroke-width="2" opacity=".65"/>
+  </g>
+
+  <!-- Secondary plates left/right (hint of segmentation) -->
+  <g id="plates" opacity=".9">
+    <rect x="32" y="92" width="540" height="331" rx="6" ry="6" fill="#2c3339" filter="url(#innerBevel)"/>
+    <rect x="1348" y="92" width="540" height="331" rx="6" ry="6" fill="#2c3339" filter="url(#innerBevel)"/>
+    <line class="seam" x1="602" y1="92" x2="602" y2="423"/>
+    <line class="seam" x1="1318" y1="92" x2="1318" y2="423"/>
+  </g>
+
+  <!-- ====== SCREWS (corners + rails) ====== -->
+  <g id="screws" opacity=".95">
+    <!-- outer corners -->
+    <g transform="translate(28,28)"><use href="#screw"/></g>
+    <g transform="translate(1892,28)"><use href="#screw"/></g>
+    <g transform="translate(28,487)"><use href="#screw"/></g>
+    <g transform="translate(1892,487)"><use href="#screw"/></g>
+    <!-- rail runs (every ~180px) -->
+    <g transform="translate(168,24)"><use href="#screw"/></g>
+    <g transform="translate(348,24)"><use href="#screw"/></g>
+    <g transform="translate(528,24)"><use href="#screw"/></g>
+    <g transform="translate(708,24)"><use href="#screw"/></g>
+    <g transform="translate(888,24)"><use href="#screw"/></g>
+    <g transform="translate(1068,24)"><use href="#screw"/></g>
+    <g transform="translate(1248,24)"><use href="#screw"/></g>
+    <g transform="translate(1428,24)"><use href="#screw"/></g>
+    <g transform="translate(1608,24)"><use href="#screw"/></g>
+
+    <g transform="translate(168,491)"><use href="#screw"/></g>
+    <g transform="translate(348,491)"><use href="#screw"/></g>
+    <g transform="translate(528,491)"><use href="#screw"/></g>
+    <g transform="translate(708,491)"><use href="#screw"/></g>
+    <g transform="translate(888,491)"><use href="#screw"/></g>
+    <g transform="translate(1068,491)"><use href="#screw"/></g>
+    <g transform="translate(1248,491)"><use href="#screw"/></g>
+    <g transform="translate(1428,491)"><use href="#screw"/></g>
+    <g transform="translate(1608,491)"><use href="#screw"/></g>
+  </g>
+
+  <!-- ====== NEON FILIGREE (tucked into seams, double-stroke) ====== -->
+  <g id="filigree">
+    <!-- top channel -->
+    <path class="neon-base neon-glow"
+          d="M40,82 C210,82 280,112 430,112 S700,82 860,100 S1080,150 1220,132 S1500,82 1880,82"/>
+    <path class="neon-base neon-core"
+          d="M40,82 C210,82 280,112 430,112 S700,82 860,100 S1080,150 1220,132 S1500,82 1880,82"/>
+
+    <!-- bottom channel -->
+    <path class="neon-base neon-glow"
+          d="M40,433 C210,433 280,403 430,403 S700,433 860,415 S1080,365 1220,384 S1500,433 1880,433"/>
+    <path class="neon-base neon-core"
+          d="M40,433 C210,433 280,403 430,403 S700,433 860,415 S1080,365 1220,384 S1500,433 1880,433"/>
+
+    <!-- ticks -->
+    <g class="tick">
+      <path d="M180,66 v24"/><path d="M240,66 v24"/><path d="M300,66 v24"/>
+      <path d="M1620,425 v24"/><path d="M1680,425 v24"/><path d="M1740,425 v24"/>
+    </g>
+
+    <!-- nodes -->
+    <g>
+      <circle class="neon-node" cx="430" cy="112" r="2.6"/>
+      <circle class="neon-node" cx="860" cy="100" r="2.6"/>
+      <circle class="neon-node" cx="1220" cy="132" r="2.6"/>
+      <circle class="neon-node" cx="430" cy="403" r="2.6"/>
+      <circle class="neon-node" cx="860" cy="415" r="2.6"/>
+      <circle class="neon-node" cx="1220" cy="384" r="2.6"/>
+    </g>
+  </g>
+
+  <!-- ====== GRIME + VIGNETTE ====== -->
+  <g filter="url(#grime)">
+    <rect x="0" y="0" width="1920" height="515" fill="url(#vignette)" pointer-events="none"/>
+  </g>
+
+  <!-- ====== OPTIONAL SAFE AREA (toggle to display during layout) ====== -->
+  <g id="safeArea" display="none">
+    <rect x="40" y="40" width="1840" height="435"
+          fill="none" stroke="#00ff6a" stroke-opacity=".35" stroke-dasharray="8 8" stroke-width="2"/>
+  </g>
+</svg>

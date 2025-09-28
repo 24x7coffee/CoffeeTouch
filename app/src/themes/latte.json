@@ -1,0 +1,16 @@
+{
+  "name": "Latte",
+  "tokens": {
+    "--bg": "#fbf7f1",
+    "--bg-accent": "#f2ece4",
+    "--text": "#2a2a2a",
+    "--muted": "#8b8b8b",
+    "--primary": "#c28e61",
+    "--primary-contrast": "#ffffff",
+    "--danger": "#cc4b4b",
+    "--success": "#2da44e",
+    "--ring": "#c28e61",
+    "--card": "#fffdf8",
+    "--card-border": "#e8dfd4"
+  }
+}

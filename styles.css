@@ -1,0 +1,99 @@
+/* styles.css — base + btn visuals + debug + config drag bar + toasts */
+
+:root { color-scheme: dark; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #000; overflow: hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans",
+               "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+}
+
+/* Background scales with object-fit: contain (matches layer scaling) */
+.bg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;  /* same behavior as buttons layer transform */
+  pointer-events: none;
+}
+
+/* Buttons layer is transformed (translate+scale) by renderer.js */
+#buttons-layer {
+  position: fixed; inset: 0;
+  -webkit-app-region: no-drag; /* interactive */
+}
+
+/* Touch buttons */
+.btn {
+  position: absolute;
+  border-radius: 10px;
+  outline: none;
+  display: grid; place-items: center;
+  font: 14px/1.2 Consolas, Monaco, monospace;
+  letter-spacing: .5px; text-transform: uppercase;
+  color: #cfe; user-select: none;
+  box-shadow:
+    0 0 0 1px rgba(128,255,106,.20) inset,
+    0 0 12px rgba(0,0,0,.6) inset,
+    0 8px 16px rgba(0,0,0,.35);
+  transition: transform .08s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn:active { transform: translateY(1px) scale(.995); }
+
+/* color themes */
+.btn.green { --c: rgba(0,255,106,.85); }
+.btn.amber { --c: rgba(255,173,47,.90); }
+.btn.red   { --c: rgba(255, 64,64,.95); }
+
+/* modes */
+.btn.idle      { filter: brightness(.75) saturate(.9); }
+.btn.active    { box-shadow: 0 0 0 1px var(--c) inset, 0 0 16px var(--c), 0 8px 16px rgba(0,0,0,.35); }
+.btn.armed     { box-shadow: 0 0 0 2px var(--c) inset, 0 0 22px var(--c), 0 8px 18px rgba(0,0,0,.4); }
+.btn.switching { animation: btn-pulse .9s ease-in-out infinite; }
+
+@keyframes btn-pulse {
+  0%,100% { box-shadow: 0 0 0 1px var(--c) inset, 0 0 10px var(--c), 0 8px 16px rgba(0,0,0,.35); }
+  50%     { box-shadow: 0 0 0 2px var(--c) inset, 0 0 22px var(--c), 0 10px 20px rgba(0,0,0,.45); }
+}
+/* Theming tokens with sensible defaults */
+:root {
+  --accent-green: #00ff6a;
+  --accent-amber: #ffad2f;
+}
+
+/* Icons inside buttons */
+.btn .icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,.5));
+}
+.btn { grid-auto-flow: column; gap: 6px; }
+
+/* debug */
+.debug .btn {
+  outline: 2px dashed rgba(255,255,255,.35);
+  background: rgba(0, 255, 106, 0.10);
+}
+.debug .btn.amber { background: rgba(255,173,47,.12); }
+
+/* Config mode drag bar (frameless window dragging) */
+#dragbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 26px;
+  background: rgba(0,0,0,.35);
+  border-bottom: 1px solid rgba(0,255,106,.25);
+  -webkit-app-region: drag;
+  display: none; z-index: 9999;
+}
+.config #dragbar { display: block; }
+
+/* Toasts */
+.toast {
+  position: fixed; right: 16px; bottom: 16px;
+  background: #0b2; color: #eaffea;
+  border: 1px solid #1a4; padding: 8px 12px;
+  border-radius: 6px; z-index: 10000;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  font: 13px/1.2 Consolas, Monaco, monospace;
+}
+.toast.err { background: #300; color: #fdd; border-color: #f55; }
